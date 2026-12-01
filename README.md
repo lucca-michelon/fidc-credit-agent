@@ -10,14 +10,24 @@ python -m fidc_agent 29.492.605/0001-29
 
 ---
 
+## Impact at Mercado Bitcoin
+
+| | Before | With the agent |
+|---|---|---|
+| Time from documents to credit committee, per deal | ~2 weeks (10 business days) | **3 business days** |
+| Analysis time per deal | 100% | **−70%** |
+| Team time freed, at 3+ deals per month | — | **~21 business days per month**, about one analyst's month |
+
+Deal flow over the period: 3+ issuances per month, ~30 deals, average ticket of R$ 30 million (~R$ 900 million originated). The agent changed how fast we could take a deal to committee, and freed the team to spend its time on judgment instead of on collecting and formatting data.
+
 ## Why this exists
 
-At Mercado Bitcoin's Debt Capital Markets team I took part in the credit analysis of ~30 issuances. A full analysis took about **two weeks**. Most of that time went into collecting documents, reading monthly reports and rebuilding the same spreadsheets for every deal.
+At Mercado Bitcoin's Debt Capital Markets team I was on the origination side and prepared the credit analysis that went to committee. Most of those two weeks went into collecting documents, reading monthly reports and rebuilding the same spreadsheets for every deal.
 
-I built an AI agent, using Claude, that did that groundwork. It cut the analysis time to **three business days**. The agent had two modules:
+I built an AI agent, using Claude, that did that groundwork. It had two modules:
 
-1. **Fund analysis.** Starting from a CNPJ, it pulled the fund's full history from CVM and produced a report covering returns, the health of the fund and of the subordinated tranche, where the receivables came from, and a credit rating for the deal.
-2. **Company analysis.** Starting from audited financial statements plus the CNPJ and the partners' names, it rated companies that wanted to issue debt with us.
+1. **Fund analysis.** Starting from a CNPJ, it pulled the fund's full history from CVM and produced a ~10-page report covering returns, the health of the fund and of the subordinated tranche, where the receivables came from, and a credit rating for the deal.
+2. **Company analysis.** Starting from audited financial statements plus the CNPJ and the partners' names, it rated companies that wanted to issue debt with us, and pre-screened partners for lawsuits and reputational risk.
 
 That code and data belong to the company. **This repository is a rebuild of module 1 from scratch**, using only public data and code written specifically for this portfolio.
 
